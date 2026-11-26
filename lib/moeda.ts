@@ -8,6 +8,16 @@ export function formatarMoeda(valor: number): string {
   return formatador.format(valor).replace(/ /g, " ");
 }
 
+const formatadorPct = new Intl.NumberFormat("pt-BR", {
+  style: "percent",
+  maximumFractionDigits: 1,
+});
+
+/** 0.1267 → "12,7%" */
+export function formatarPercentual(fracao: number): string {
+  return formatadorPct.format(fracao).replace(/ /g, "");
+}
+
 /**
  * Converte o que a pessoa digitou em número, aceitando o jeito brasileiro.
  *   "12,50" → 12.5   "1.234,56" → 1234.56   "1.500" → 1500

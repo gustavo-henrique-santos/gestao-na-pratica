@@ -292,7 +292,7 @@ function Acoes({
       const p = precoSugerido(c, m);
       if (p !== null) linhas.push(`Preço para margem de ${formatarPercentual(m)}: ${formatarMoeda(p)}`);
     }
-    linhas.push("", `Calculado no Gestão na Prática: ${window.location.origin}/quanto-cobrar/calculadora/`);
+    linhas.push("", `Calculado no Gestão na Prática: ${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/quanto-cobrar/calculadora/`);
     return linhas.join("\n");
   }
 

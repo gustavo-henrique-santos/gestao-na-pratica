@@ -22,6 +22,14 @@ npm run lint
 npm run build   # gera out/
 ```
 
+## Publicação (GitHub Pages)
+
+O workflow `.github/workflows/publicar.yml` roda os testes, gera o site e publica a cada push na branch `main`. Se algum teste falhar, o site não é publicado.
+
+Configuração única no GitHub: **Settings → Pages → Source: GitHub Actions**.
+
+O endereço fica `https://<usuário>.github.io/<repositório>/`. O caminho base é definido automaticamente pelo workflow (`NEXT_PUBLIC_BASE_PATH`); localmente ele fica vazio.
+
 ## Estrutura
 
 ```

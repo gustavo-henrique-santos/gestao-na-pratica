@@ -4,6 +4,9 @@ import createMDX from "@next/mdx";
 const nextConfig: NextConfig = {
   // Site 100% estático: gera a pasta `out/` com HTML, CSS e JS.
   output: "export",
+  // No GitHub Pages o site fica em usuario.github.io/<repositório>/.
+  // O workflow de publicação define esse caminho; localmente fica vazio.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
   // Gera /pagina/index.html: funciona em qualquer hospedagem estática.
   trailingSlash: true,
   // Guias podem ser escritos como páginas .mdx dentro de app/.

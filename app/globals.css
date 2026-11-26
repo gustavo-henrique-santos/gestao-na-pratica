@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/*
+ * Identidade visual "Proximidade" (Proposta B, aprovada em 26/11/2026).
+ * Contrastes medidos (WCAG) sobre o fundo creme:
+ *   texto 14:1 · secundário 6,2:1 · discreto 4,7:1 · primária 8,4:1
+ *   âmbar-texto 5,1:1 · sucesso 6,1:1 · alerta 6,1:1 · borda de campo 3,5:1
+ * O âmbar de preenchimento (3:1) nunca deve ser usado como cor de texto.
+ */
+@theme {
+  --color-primaria: #0f5257;
+  --color-primaria-escura: #0b3f43;
+  --color-primaria-clara: #e3efee;
+  --color-fundo: #faf8f3;
+  --color-superficie: #ffffff;
+  --color-texto: #1f2a27;
+  --color-texto-secundario: #55605c;
+  --color-texto-discreto: #68716d;
+  --color-ambar: #c9822b;
+  --color-ambar-texto: #9a5b16;
+  --color-ambar-claro: #f6ead8;
+  --color-sucesso: #1f6b4c;
+  --color-sucesso-claro: #e4f1ea;
+  --color-alerta: #a63a2b;
+  --color-alerta-claro: #f8e6e2;
+  --color-borda: #e8e2d6;
+  --color-borda-campo: #8f887a;
+
+  --font-sans: var(--fonte-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--fonte-serif), ui-serif, Georgia, serif;
+
+  --radius-cartao: 14px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-fundo);
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  /* Anel de foco visível e consistente para navegação por teclado. */
+  :focus-visible {
+    outline: 3px solid var(--color-ambar);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Texto corrido dos guias (MDX). Linha limitada para leitura confortável. */
+  .prosa {
+    max-width: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .prosa > * + * {
+    margin-top: 1em;
+  }
+  .prosa h2 {
+    font-size: 1.5rem;
+    margin-top: 2em;
+  }
+  .prosa h3 {
+    font-size: 1.2rem;
+    margin-top: 1.6em;
+  }
+  .prosa a {
+    color: var(--color-primaria);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prosa ul,
+  .prosa ol {
+    padding-left: 1.4em;
+  }
+  .prosa ul {
+    list-style: disc;
+  }
+  .prosa ol {
+    list-style: decimal;
+  }
+  .prosa li + li {
+    margin-top: 0.4em;
+  }
+  .prosa strong {
+    font-weight: 600;
+  }
+  .prosa blockquote {
+    border-left: 4px solid var(--color-ambar);
+    padding-left: 1em;
+    color: var(--color-texto-secundario);
+  }
+  .prosa table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prosa th,
+  .prosa td {
+    border-bottom: 1px solid var(--color-borda);
+    padding: 0.5em 0.4em;
+    text-align: left;
+  }
+
+  /* Números em reais alinhados em colunas. */
+  .numero {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  .nao-imprimir {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

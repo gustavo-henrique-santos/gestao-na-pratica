@@ -44,14 +44,13 @@ export default function OrganizarDinheiro() {
         <h2 id="titulo-organize" className="text-xl text-ambar-texto">
           Organize
         </h2>
-        <div className="mt-4 flex items-center gap-4 rounded-cartao border border-dashed border-borda-campo p-5 text-texto-secundario">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-fundo">
-            <ClipboardList size={24} aria-hidden />
-          </span>
-          <div>
-            <p className="font-serif text-xl font-semibold text-texto">Folha de caixa para imprimir</p>
-            <p className="mt-1">Em breve: uma folha semanal para anotar entradas e saídas.</p>
-          </div>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <CartaoTema
+            href="/organizar-dinheiro/folha-de-caixa"
+            icone={ClipboardList}
+            titulo="Folha de caixa semanal"
+            descricao="Uma folha A4 para anotar as entradas e saídas da semana e saber quanto sobrou. Imprima ou salve em PDF."
+          />
         </div>
       </section>
     </div>

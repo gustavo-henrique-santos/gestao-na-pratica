@@ -141,6 +141,11 @@
   }
 }
 
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
 @media print {
   .nao-imprimir {
     display: none !important;

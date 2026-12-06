@@ -135,7 +135,8 @@ export default function Inicio() {
           </h2>
           <p className="mt-3 max-w-2xl text-texto-secundario">
             O Gestão na Prática é desenvolvido no curso de Bacharelado em
-            Administração para levar conhecimento de gestão a quem empreende.
+            Administração da Anhanguera Educacional para levar conhecimento de
+            gestão a quem empreende.
             As ferramentas partiram de uma entrevista com uma microempreendedora
             e seguem sendo ajustadas com a participação de quem usa.
           </p>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { itensMenu } from "@/lib/navegacao";
+import { projeto } from "@/lib/projeto";
 
 export function Rodape() {
   return (
@@ -13,9 +14,12 @@ export function Rodape() {
             Aprenda. Aplique. Organize.
           </p>
           <p className="mt-3 text-sm text-texto-secundario">
-            Projeto de extensão universitária do curso de Bacharelado em
-            Administração. Conteúdo e ferramentas gratuitos para
+            Projeto de extensão universitária do curso de {projeto.curso} da{" "}
+            {projeto.instituicao}. Conteúdo e ferramentas gratuitos para
             microempreendedores.
+          </p>
+          <p className="mt-2 text-sm text-texto-secundario">
+            Desenvolvido por {projeto.autoria} · {projeto.periodo}
           </p>
         </div>
         <nav aria-label="Rodapé">

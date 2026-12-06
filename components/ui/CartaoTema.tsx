@@ -6,8 +6,8 @@ type Props = {
   titulo: string;
   descricao: string;
   icone: LucideIcon;
-  /** O que a pessoa encontra dentro do tema. */
-  itens: string[];
+  /** O que a pessoa encontra dentro do tema (opcional). */
+  itens?: string[];
 };
 
 /** Cartão grande de entrada para um tema. O cartão inteiro é clicável. */
@@ -29,14 +29,16 @@ export function CartaoTema({ href, titulo, descricao, icone: Icone, itens }: Pro
         />
       </div>
       <p className="mt-3 text-texto-secundario">{descricao}</p>
-      <ul className="mt-4 space-y-1.5 border-t border-borda pt-4 text-[0.95rem] text-texto-secundario">
-        {itens.map((item) => (
-          <li key={item} className="flex gap-2">
-            <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ambar" />
-            {item}
-          </li>
-        ))}
-      </ul>
+      {itens && itens.length > 0 && (
+        <ul className="mt-4 space-y-1.5 border-t border-borda pt-4 text-[0.95rem] text-texto-secundario">
+          {itens.map((item) => (
+            <li key={item} className="flex gap-2">
+              <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ambar" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      )}
     </Link>
   );
 }
